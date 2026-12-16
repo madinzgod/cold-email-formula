@@ -12,23 +12,27 @@ Usage:
 
 import os
 
-ENTRY = """SUBJECT (pick 1):
+ENTRY = """SUBJECTS (pick 1):
 1. {{first_name}}, quick idea for {{company}}
 2. {{company}} + {{result}}?
 3. {{trigger}} at {{company}}?
+4. {{peer_company}} fixed {{pain_point}} — how
 
 Hi {{first_name}},
 
-Saw {{company}} {{trigger: just hired / launched / expanded}} — teams at that stage usually hit {{pain_point}}. We help {{peer_type}} get {{result}} without {{common_cost}}, e.g. {{peer_company}} saw {{proof_number}} in {{timeframe}}.
+Saw {{company}} {{trigger: hired 3 reps / launched X / new market}} — that's when {{pain_point}} starts costing {{peer_type}} real money. We helped {{peer_company}} get {{result}} ({{proof_number}} in {{timeframe}}) without {{common_cost: extra headcount / switching tools}}.
 
-Worth a look? I can send a 2-minute teardown of how it'd work for {{company}} — no deck, no pitch call.
+Want that playbook for {{company}}? I'll send a 2-minute teardown for your team — no deck, no pitch call.
 
-Just reply "send" and it's yours.
+Reply "send" — in your inbox today.
 
 — {{your_name}}, {{product}}
+P.S. Not your area? A name helps — I'll owe you one.
 
-FOLLOW-UP (3 days later):
-{{first_name}}, floating this up — want the 2-minute teardown for {{company}}, or should I close the loop? Reply "send" or "close" and I'll do exactly that."""
+FOLLOW-UP (day 3):
+{{first_name}}, floating this up — teardown for {{company}}, or close the loop? Reply "send" or "close".
+
+FILLED: "Saw Acme hired 3 reps — that's when pipeline gaps cost SaaS teams money. BetaCo booked 31% more meetings in 60 days, no extra headcount. Reply 'send'.\""""
 
 __all__ = ["ENTRY", "write_entry", "main"]
 
