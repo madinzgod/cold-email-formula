@@ -2,7 +2,7 @@
 
 Writes one reusable, copy-paste cold email formula (<=1000 chars) to
 /output/entry.txt: subject variants, personalized opener templates,
-one clear call to action, follow-ups, and send rules.
+one clear call to action, follow-ups, a filled example, send rules.
 
 Usage:
     python3 main.py                 # writes /output/entry.txt
@@ -12,25 +12,26 @@ Usage:
 
 import os
 
-ENTRY = """SUBJECT (pick 1):
-1. {{first_name}}, idea for {{company}}
+ENTRY = """SUBJECTS:
+1. {{name}}, idea for {{company}}
 2. {{company}} + {{result}}?
 3. {{trigger}} at {{company}}?
-4. {{peer_company}} fixed {{pain_point}} — how
+4. {{peer_co}} fixed {{pain}} — how
 
-Hi {{first_name}},
-A: Saw {{company}} {{trigger}} — that's when {{pain_point}} starts costing {{peer_type}} money.
-B: {{peer_company}} had your {{pain_point}} problem. The fix:
-Triggers: hired {{n}} / launched {{x}} / raised {{round}} / new office / new {{role}}.
-We helped {{peer_company}} get {{result}} ({{proof}} in {{timeframe}}), no {{common_cost: extra hires / tool switch}}.
-Want that playbook? 2-min teardown for {{company}} — no deck, no pitch call. Reply "send".
-— {{your_name}}, {{product}}
-P.S. Wrong person? A name helps.
+Hi {{name}},
+A: Saw {{company}} {{trigger}} — that's when {{pain}} starts costing {{peers}}.
+B: {{peer_co}} had your {{pain}} problem. Fix:
+Triggers: hired {{n}}/launched {{x}}/raised {{round}}/new office/new {{role}}.
+FILLED: "Saw Acme hired 3 reps — pipeline gaps cost money. BetaCo +31% meetings/60 days. Reply 'send'."
+We helped {{peer_co}} get {{result}} ({{proof}}/{{time}}), no {{cost: extra hires / tool switch}}.
+Want that playbook? 2-min teardown for {{company}}, no deck/pitch call. Reply "send".
+— {{you}}, {{product}}
+P.S. Wrong person? A name helps. On {{incumbent}}? Keep it; this sits on top.
 
-Day 3: {{first_name}}, floating this up — teardown or close the loop? "send"/"close".
-Day 7: Assuming {{pain_point}} isn't a priority — closing your file. "later" = next quarter.
+Day 3: {{name}}, floating this up — teardown or close? "send"/"close".
+Day 7: Assuming {{pain}} isn't a priority — closing your file. "later" = next quarter.
 
-RULES: A/B 1+A vs 4+B, 50/50, keep winner. Plain text; no links/images touch 1. Tue–Thu 8–10am their time. One ask."""
+RULES: A/B 1+A vs 4+B, keep winner. Plain text, no links/images touch 1. Tue–Thu 8–10am."""
 
 __all__ = ["ENTRY", "write_entry", "main"]
 
