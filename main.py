@@ -19,20 +19,18 @@ ENTRY = """SUBJECTS (pick 1):
 4. {{peer_company}} fixed {{pain_point}} — how
 
 Hi {{first_name}},
+A (trigger): Saw {{company}} {{trigger}} — that's when {{pain_point}} starts costing {{peer_type}} money.
+B (peer): {{peer_company}} had your {{pain_point}} problem. What fixed it:
+Triggers: hired {{n}} / launched {{x}} / raised {{round}} / new {{city}} office / new {{role}} / {{complaint}} reviews.
 
-Saw {{company}} {{trigger: hired 3 reps / launched X / new market}} — that's when {{pain_point}} starts costing {{peer_type}} real money. We helped {{peer_company}} get {{result}} ({{proof_number}} in {{timeframe}}) without {{common_cost: extra headcount / switching tools}}.
+We helped {{peer_company}} get {{result}} ({{proof}} in {{timeframe}}), no {{common_cost: extra hires / tool switch}}.
 
-Want that playbook for {{company}}? I'll send a 2-minute teardown for your team — no deck, no pitch call.
-
-Reply "send" — in your inbox today.
-
+Want that playbook? 2-minute teardown for {{company}} — no deck, no pitch call. Reply "send".
 — {{your_name}}, {{product}}
-P.S. Not your area? A name helps — I'll owe you one.
+P.S. Wrong person? A name helps; I'll owe you one.
 
-FOLLOW-UP (day 3):
-{{first_name}}, floating this up — teardown for {{company}}, or close the loop? Reply "send" or "close".
-
-FILLED: "Saw Acme hired 3 reps — that's when pipeline gaps cost SaaS teams money. BetaCo booked 31% more meetings in 60 days, no extra headcount. Reply 'send'.\""""
+FOLLOW-UP day 3: {{first_name}}, floating this up — teardown, or close the loop? "send" / "close".
+Day 7 (breakup): Assuming {{pain_point}} isn't a priority — closing your file. Reply "later" for next quarter."""
 
 __all__ = ["ENTRY", "write_entry", "main"]
 
