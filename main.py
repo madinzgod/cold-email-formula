@@ -13,16 +13,16 @@ Usage:
 
 import os
 
-ENTRY = """FILL: [trigger]=hiring/launch/funding/new leader; [pain]; [peer]+[result]; [metric]. No trigger, no send.
-SUBJECTS: [Name], [trigger]? | [Company]'s [pain] | how [Peer] got [result]
+ENTRY = """30s PERSONALIZE: 1 trigger (hiring/launch/funding/new leader) + 1 peer + 1 number. No trigger, no send.
+SUBJECT A/B: [Name], [trigger]? vs how [Peer] got [result] (3rd: [Company]'s [pain])
 Hi [Name] — saw [Company] [trigger]. Then [pain] bites before [deadline].
-[Peer] had it too: [result] in [time], no [hire/switch] ([proof]).
-Steal it: 1) [tactic] 2) [tactic] 3) track [metric]. Want my 2-min teardown for [Company]? Reply SEND — no call/deck. NO, I close it.
+[Peer] had it: [result] in [time], no [hire/switch] ([proof]).
+Steal it: 1) [tactic] 2) [tactic] 3) track [metric]. Want the 2-min teardown for [Company]? SEND = I send it, no call/deck. NO = I close it.
 — [You], [Product] · P.S. Wrong person? One name helps.
 EXAMPLE: "Maya — Acme hired 3 AEs; ramp stalls pipeline. BetaCo +31% meetings/60d. Map? SEND/NO."
 FOLLOW-UP: D3 "Worth a look, or close it?" D7 "Who owns [pain]? One name, I vanish." D14 "Closing — LATER = next quarter."
 REPLIES: SEND→teardown+1 question · incumbent→"layers on top, keep it" · no budget→pilot on [metric] · NO→thank+suppress.
-RULES: text only, no links/img T1; Tue–Thu 8–10 local; A/B subjects x50, keep winner; stop on reply/bounce; <30/day/inbox; kill <1% replies."""
+PRE-SEND: text only, no links/img; Tue–Thu 8–10 local; A/B x50 keep winner; stop on reply/bounce; <30/day/inbox; kill <1% replies."""
 
 __all__ = ["ENTRY", "write_entry", "main"]
 
