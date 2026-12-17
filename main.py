@@ -1,8 +1,9 @@
 """Cold Email Formula Any Sales Team Can Send.
 
 Writes one reusable, copy-paste cold email formula (<=1000 chars) to
-/output/entry.txt: subject choices, a trigger opener, peer proof, a
-filled example, objection handling, a 4-touch sequence, send rules.
+/output/entry.txt: personalization recipe, subject choices, trigger
+opener, peer proof, filled example, 4-touch sequence, reply map,
+send guardrails.
 
 Usage:
     python3 main.py                 # writes /output/entry.txt
@@ -12,17 +13,16 @@ Usage:
 
 import os
 
-ENTRY = """SUBJECT: {{name}}—{{trigger}}? | {{company}}: {{pain}} fix | how {{peer}} got {{result}}
-Hi {{name}} — saw {{company}} {{trigger: hired/launched/raised}}; that's when {{pain}} bites before {{deadline}}.
-{{peer}} had it too: {{result}} in {{time}} ({{proof}}), no {{switch/hire}}.
-Steal it: 1) {{tactic1}} 2) {{tactic2}} 3) watch {{metric}}. Want the 2-min teardown mapped to {{company}}? Reply SEND (no call/deck) or NO and I close it.
+ENTRY = """PERSONALIZE (30s): 1 trigger + 1 peer + 1 number. No trigger, no send.
+SUBJECT: {{name}}—{{trigger}}? | {{company}}: {{pain}} fix | how {{peer}} got {{result}}
+Hi {{name}} — saw {{company}} {{trigger}}; that's when {{pain}} bites before {{deadline}}.
+{{peer}} had it too: {{result}}/{{time}} ({{proof}}), no {{switch/hire}}.
+Steal it: 1) {{tactic1}} 2) {{tactic2}} 3) watch {{metric}}. Want the 2-min teardown for {{company}}? SEND (no call/deck) or NO, I close it.
 — {{you}}, {{product}}
-FILLED: "Maya — Acme hired 3 AEs; ramp stalls pipeline. BetaCo +31% meetings/60d. Want their map? SEND/NO."
-P.S. Wrong owner? One name = thanks. On {{incumbent}}? Keep it; layers on top. "No budget"? Pilot on {{metric}} first.
-D3: bump — SEND teardown / CLOSE ends it.
-D7: {{pain}} owned elsewhere? Name them, I vanish.
-D14: closing {{company}}'s file; LATER = next quarter.
-RULES: 1 trigger+1 peer+1 number; plain text, no links/img T1; Tue–Thu 8–10 local; A/B subject+opener x50, keep winner; stop on reply/bounce; SPF/DKIM, <30/day/inbox."""
+FILLED: "Maya — Acme hired 3 AEs; ramp stalls pipeline. BetaCo +31% meetings/60d. Map? SEND/NO."
+SEQUENCE: D3 SEND/CLOSE · D7 "{{pain}} owned elsewhere? Name them, I vanish" · D14 close, LATER=next quarter.
+REPLIES: SEND→teardown+1 question · NO→thank+suppress · wrong person→1 name · {{incumbent}}→layers on top · no budget→pilot {{metric}}.
+GUARDRAILS: plain text, no links/img T1; Tue–Thu 8–10 local; A/B x50 keep winner; stop on reply/bounce; SPF/DKIM, <30/day/inbox; kill <1% replies."""
 
 __all__ = ["ENTRY", "write_entry", "main"]
 
