@@ -1,8 +1,8 @@
 """Cold Email Formula Any Sales Team Can Send.
 
 Writes one reusable, copy-paste cold email formula (<=1000 chars) to
-/output/entry.txt: subject variants, personalized opener templates,
-one clear call to action, follow-ups, a filled example, send rules.
+/output/entry.txt: subject choices, a trigger opener, peer proof, a
+filled example, objection handling, a 4-touch sequence, send rules.
 
 Usage:
     python3 main.py                 # writes /output/entry.txt
@@ -12,26 +12,17 @@ Usage:
 
 import os
 
-ENTRY = """SUBJECTS:
-1. {{name}}, idea for {{company}}
-2. {{company}} + {{result}}?
-3. {{trigger}} at {{company}}?
-4. {{peer_co}} fixed {{pain}} — how
-
-Hi {{name}},
-A: Saw {{company}} {{trigger}} — that's when {{pain}} starts costing {{peers}}.
-B: {{peer_co}} had your {{pain}} problem. Fix:
-Triggers: hired {{n}}/launched {{x}}/raised {{round}}/new office/new {{role}}.
-FILLED: "Saw Acme hired 3 reps — pipeline gaps cost money. BetaCo +31% meetings/60 days. Reply 'send'."
-We helped {{peer_co}} get {{result}} ({{proof}}/{{time}}), no {{cost: extra hires / tool switch}}.
-Want that playbook? 2-min teardown for {{company}}, no deck/pitch call. Reply "send".
+ENTRY = """SUBJECT: {{name}}—{{trigger}}? | {{company}}: {{pain}} fix | how {{peer}} got {{result}}
+Hi {{name}} — saw {{company}} {{trigger: hired/launched/raised}}; that's when {{pain}} bites before {{deadline}}.
+{{peer}} had it too: {{result}} in {{time}} ({{proof}}), no {{switch/hire}}.
+Steal it: 1) {{tactic1}} 2) {{tactic2}} 3) watch {{metric}}. Want the 2-min teardown mapped to {{company}}? Reply SEND (no call/deck) or NO and I close it.
 — {{you}}, {{product}}
-P.S. Wrong person? A name helps. On {{incumbent}}? Keep it; this sits on top.
-
-Day 3: {{name}}, floating this up — teardown or close? "send"/"close".
-Day 7: Assuming {{pain}} isn't a priority — closing your file. "later" = next quarter.
-
-RULES: A/B 1+A vs 4+B, keep winner. Plain text, no links/images touch 1. Tue–Thu 8–10am."""
+FILLED: "Maya — Acme hired 3 AEs; ramp stalls pipeline. BetaCo +31% meetings/60d. Want their map? SEND/NO."
+P.S. Wrong owner? One name = thanks. On {{incumbent}}? Keep it; layers on top. "No budget"? Pilot on {{metric}} first.
+D3: bump — SEND teardown / CLOSE ends it.
+D7: {{pain}} owned elsewhere? Name them, I vanish.
+D14: closing {{company}}'s file; LATER = next quarter.
+RULES: 1 trigger+1 peer+1 number; plain text, no links/img T1; Tue–Thu 8–10 local; A/B subject+opener x50, keep winner; stop on reply/bounce; SPF/DKIM, <30/day/inbox."""
 
 __all__ = ["ENTRY", "write_entry", "main"]
 
